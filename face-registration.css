@@ -1,0 +1,102 @@
+.face-card {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(320px, 1fr);
+    gap: 26px;
+    align-items: start;
+}
+
+.face-camera {
+    position: relative;
+    min-height: 300px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #102a43;
+}
+
+.face-camera video {
+    display: block;
+    width: 100%;
+    min-height: 300px;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+.camera-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    color: #fff;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(23, 59, 99, .85), rgba(16, 42, 67, .92));
+}
+
+.camera-placeholder.hidden {
+    display: none;
+}
+
+.face-form h2 {
+    margin-bottom: 10px;
+}
+
+.privacy-note {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.face-form .form-group {
+    margin: 15px 0;
+}
+
+.face-form .form-group span {
+    font-size: 14px;
+    font-weight: 700;
+    color: #40566d;
+}
+
+.face-form select,
+.face-form input[type="text"] {
+    padding: 12px;
+    border: 1px solid #d5deea;
+    border-radius: 7px;
+    font: inherit;
+}
+
+.consent-check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 18px 0;
+    color: #43566c;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.consent-check input {
+    margin-top: 4px;
+}
+
+.face-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#faceMessage {
+    min-height: 22px;
+    margin-top: 14px;
+    font-weight: 600;
+}
+
+.danger-button {
+    background: #b42318;
+}
+
+@media (max-width: 800px) {
+    .face-card {
+        grid-template-columns: 1fr;
+    }
+}

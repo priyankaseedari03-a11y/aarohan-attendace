@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aarohan - Reports</title>
+    <link rel="stylesheet" href="reports.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>AAROHAN</h2>
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="add%20student.html">Student Registration</a>
+        <a href="students.html">Students</a>
+        <a href="face-registration.html">Face Registration</a>
+        <a href="face-attendance.html">Face Attendance</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="reports.html" class="active">Reports</a>
+        <a href="activities.html">Activity Log</a>
+        <a href="login.html" data-logout>Logout</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Attendance Reports</h1>
+                <p>View student attendance performance and records</p>
+            </div>
+            <button type="button" class="print-btn" id="printReport">
+                Print / Save PDF
+            </button>
+        </header>
+
+        <section class="filter-card">
+            <div class="filter-group">
+                <label for="fromDate">From Date</label>
+                <input type="date" id="fromDate">
+            </div>
+
+            <div class="filter-group">
+                <label for="toDate">To Date</label>
+                <input type="date" id="toDate">
+            </div>
+
+            <button type="button" id="applyFilter" class="filter-btn">
+                Apply Filter
+            </button>
+
+            <button type="button" id="resetFilter" class="reset-btn">
+                Reset
+            </button>
+            <label class="filter-group" for="reportPeriod">Quick range
+                <select id="reportPeriod">
+                    <option value="custom">Custom</option>
+                    <option value="daily">Today</option>
+                    <option value="weekly">This week</option>
+                    <option value="monthly">This month</option>
+                </select>
+            </label>
+            <button type="button" id="exportCsv" class="filter-btn">Export CSV</button>
+        </section>
+
+        <section class="summary-grid">
+            <div class="summary-card">
+                <p>Total Students</p>
+                <h2 id="totalStudents">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Total Present</p>
+                <h2 id="totalPresent">0</h2>
+                <small id="presentPercentage">0% of marked records</small>
+            </div>
+
+            <div class="summary-card">
+                <p>Total Absent</p>
+                <h2 id="totalAbsent">0</h2>
+                <small id="absentPercentage">0% of marked records</small>
+            </div>
+
+            <div class="summary-card">
+                <p>Total Late</p>
+                <h2 id="totalLate">0</h2>
+            </div>
+        </section>
+
+        <section class="report-card">
+            <h2>Late Arrival Records</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Date</th><th>Student ID</th><th>Student Name</th><th>Arrival Time</th></tr></thead>
+                    <tbody id="lateReportBody"><tr><td colspan="4">No late arrivals in this date range.</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="report-card">
+            <h2>Overall Attendance Rate</h2>
+
+            <div class="rate-container">
+                <div class="rate-bar">
+                    <div id="attendanceProgress" class="rate-fill"></div>
+                </div>
+                <h2 id="attendanceRate">0%</h2>
+            </div>
+            <p class="rate-note">Based on saved attendance records in the selected date range.</p>
+        </section>
+
+        <section class="report-card">
+            <h2>Date-wise Attendance Report</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                            <th>Late</th>
+                            <th>Total Marked</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dateReportBody">
+                        <tr>
+                            <td colspan="5">No attendance records available.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="report-card">
+            <h2>Student-wise Attendance Report</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                            <th>Late</th>
+                            <th>Present %</th>
+                            <th>Absent %</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentReportBody">
+                        <tr>
+                            <td colspan="7">No student records available.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p id="reportMessage" role="status"></p>
+
+    </main>
+
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+    <script src="reports.js"></script>
+</body>
+
+</html>

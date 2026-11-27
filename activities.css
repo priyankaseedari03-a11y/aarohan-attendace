@@ -1,0 +1,269 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #263445;
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 245px;
+    background: #173b63;
+    color: white;
+    padding: 25px 18px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.sidebar h3 {
+    font-size: 12px;
+    color: #b9cce0;
+    margin: 20px 10px 12px;
+    letter-spacing: 1px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 13px 14px;
+    margin-bottom: 7px;
+    color: #e8f0f8;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #28639b;
+    color: white;
+}
+
+/* Main content */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+    color: #173b63;
+}
+
+.topbar p {
+    color: #718096;
+    margin-top: 6px;
+    font-size: 14px;
+}
+
+/* Summary cards */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(30, 55, 90, 0.07);
+    border: 1px solid #e7edf4;
+}
+
+.summary-card h3 {
+    color: #718096;
+    font-size: 14px;
+    font-weight: normal;
+    margin-bottom: 13px;
+}
+
+.summary-card h2 {
+    font-size: 30px;
+    color: #173b63;
+}
+
+/* Activity section */
+.activity-section {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(30, 55, 90, 0.07);
+    border: 1px solid #e7edf4;
+}
+
+.activity-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.activity-header h2 {
+    color: #173b63;
+    font-size: 20px;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filters input,
+.filters select {
+    padding: 11px 13px;
+    border: 1px solid #d5deea;
+    border-radius: 7px;
+    background: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.filters input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: #2875b8;
+}
+
+/* Table */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+thead {
+    background: #edf3f9;
+}
+
+th {
+    color: #35516e;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    padding: 15px 13px;
+}
+
+td {
+    padding: 15px 13px;
+    border-bottom: 1px solid #edf0f5;
+    color: #536477;
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #f8fbff;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 30px;
+    color: #8795a5;
+}
+
+/* Buttons */
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    background: #2166a5;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #174c80;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .topbar,
+    .activity-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .activity-section {
+        padding: 15px;
+    }
+}
+
+@media print {
+
+    .sidebar,
+    .filters,
+    button {
+        display: none !important;
+    }
+
+    .main-content {
+        padding: 0;
+    }
+
+    body {
+        background: white;
+    }
+}

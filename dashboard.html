@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aarohan | Attendance Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+
+                <div>
+                    <h2>Aarohan</h2>
+                    <p>Student Attendance System</p>
+                </div>
+            </div>
+
+            <div class="menu-heading">MAIN MENU</div>
+
+            <nav class="sidebar-menu">
+
+                <a href="dashboard.html" class="menu-link active">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="add%20student.html" class="menu-link">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Student Registration</span>
+                </a>
+
+                <a href="students.html" class="menu-link">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Students</span>
+                </a>
+
+                <a href="face-attendance.html" class="menu-link">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Face Attendance</span>
+                </a>
+
+                <a href="attendance.html" class="menu-link">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Attendance</span>
+                </a>
+
+                <a href="reports.html" class="menu-link">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>Reports</span>
+                </a>
+
+                <a href="activities.html" class="menu-link">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Activity Log</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-help">
+                <i class="fa-solid fa-headset"></i>
+                <h3>Need Help?</h3>
+                <p>Contact the Aarohan project support team.</p>
+                <a href="mailto:support@aarohan.example">Contact Us</a>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP HEADER -->
+            <header class="top-header">
+
+                <div>
+                    <h1>Attendance Dashboard</h1>
+                    <p>Student attendance and learning program overview</p>
+                </div>
+
+                <div class="profile-area">
+
+                    <div class="profile-icon">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <div>
+                        <h4 id="loggedInName" data-current-user>Administrator</h4>
+                        <p id="loggedInRole" data-current-role>Admin</p>
+                    </div>
+
+                    <button id="logoutBtn" type="button" class="logout-button" data-logout>
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Logout
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME BANNER -->
+            <section class="welcome-banner">
+
+                <div class="welcome-content">
+
+                    <span>SMART ATTENDANCE MANAGEMENT</span>
+
+                    <h2>Welcome to Aarohan</h2>
+
+                    <p>
+                        A connected student management platform to support
+                        student registration, daily attendance, activity
+                        tracking and attendance reports.
+                    </p>
+
+                    <div class="welcome-buttons">
+
+                        <a href="add%20student.html" class="primary-button">
+                            <i class="fa-solid fa-user-plus"></i>
+                            Register Student
+                        </a>
+
+                        <a href="attendance.html" class="outline-button">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            Mark Attendance
+                        </a>
+
+                        <a href="face-attendance.html" class="outline-button">
+                            <i class="fa-solid fa-camera"></i>
+                            Live Camera Attendance
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="welcome-illustration">
+                    <i class="fa-solid fa-users"></i>
+                    <span>AAROHAN STUDENT COMMUNITY</span>
+                </div>
+
+            </section>
+
+
+            <!-- DASHBOARD OVERVIEW -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Dashboard Overview</h2>
+                        <p>Summary of student attendance activities</p>
+                    </div>
+
+                    <a href="attendance.html" class="view-link">
+                        View Attendance
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <!-- STATISTICS CARDS -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fa-solid fa-users"></i></div>
+                        <div><p>Total Students</p><h2 id="totalStudents">0</h2><small>Registered students</small></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fa-solid fa-user-check"></i></div>
+                        <div><p>Present Today</p><h2 id="presentStudents">0</h2><small>Students present</small></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fa-solid fa-user-xmark"></i></div>
+                        <div><p>Absent Today</p><h2 id="absentStudents">0</h2><small>Students absent</small></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fa-solid fa-chart-pie"></i></div>
+                        <div><p>Attendance Rate</p><h2 id="attendanceRate">0%</h2><small>Today's attendance</small></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fa-solid fa-clock"></i></div>
+                        <div><p>Late Arrivals</p><h2 id="lateArrivals">0</h2><small>Arrived late today</small></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fa-solid fa-camera"></i></div>
+                        <div><p>Face Recognition</p><h2 id="faceAttendance">0</h2><small>Face-marked today</small></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fa-solid fa-hand-pointer"></i></div>
+                        <div><p>Manual Attendance</p><h2 id="manualAttendance">0</h2><small>Manually marked today</small></div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- REGISTERED STUDENTS -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Registered Students</h2>
+                        <p id="dashboardStudentCount">Loading student details...</p>
+                    </div>
+
+                    <a href="add%20student.html" class="view-link">
+                        Register Student
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Roll Number</th>
+                                <th>Student Name</th>
+                                <th>Class / Batch</th>
+                                <th>Program</th>
+                                <th>Registration Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboardStudentsTable">
+                            <tr>
+                                <td colspan="7">Loading student details...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- STUDENT MANAGEMENT JOURNEY -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Student Management Journey</h2>
+                        <p>Follow every stage of the attendance process</p>
+                    </div>
+                </div>
+
+
+                <div class="journey-grid">
+
+                    <a href="add%20student.html" class="journey-card">
+
+                        <div class="journey-icon blue">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+
+                        <h3>Student Registration</h3>
+
+                        <p>
+                            Register new students and save their details.
+                        </p>
+
+                        <span>Register Now →</span>
+
+                    </a>
+
+
+                    <a href="students.html" class="journey-card">
+
+                        <div class="journey-icon blue">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <h3>Student Directory</h3>
+
+                        <p>
+                            View and manage all registered students.
+                        </p>
+
+                        <span>View Students →</span>
+
+                    </a>
+
+
+                    <a href="attendance.html" class="journey-card">
+
+                        <div class="journey-icon orange">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+
+                        <h3>Daily Attendance</h3>
+
+                        <p>
+                            Record daily student attendance.
+                        </p>
+
+                        <span>Mark Attendance →</span>
+
+                    </a>
+
+
+                    <a href="reports.html" class="journey-card">
+
+                        <div class="journey-icon purple">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <h3>Attendance Reports</h3>
+
+                        <p>
+                            Check attendance records and summaries.
+                        </p>
+
+                        <span>View Reports →</span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECENT ATTENDANCE -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Recent Attendance</h2>
+                        <p>Latest student attendance records</p>
+                    </div>
+
+                    <a href="attendance.html" class="view-link">
+                        View All →
+                    </a>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentAttendanceTable">
+
+                            <tr>
+                                <td colspan="5">
+                                    No attendance records available.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECENT ACTIVITIES -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Recent Activities</h2>
+                        <p>Track every change made in the application</p>
+                    </div>
+
+                    <a href="activities.html" class="view-link">
+                        View All →
+                    </a>
+
+                </div>
+
+
+                <div class="activity-list" id="recentActivities">
+
+                    <p>No activities available yet.</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="page-footer">
+
+                <p>
+                    © 2026 Aarohan Student Attendance System.
+                    All rights reserved.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- DASHBOARD JAVASCRIPT -->
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+
+</html>

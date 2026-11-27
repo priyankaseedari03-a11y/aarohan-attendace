@@ -1,0 +1,103 @@
+.face-attendance-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+    gap: 22px;
+}
+
+.attendance-card {
+    min-width: 0;
+}
+
+.live-video {
+    position: relative;
+    min-height: 320px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #102a43;
+}
+
+.live-video video {
+    display: block;
+    width: 100%;
+    min-height: 320px;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+#cameraPlaceholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    color: white;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(23, 59, 99, .82), rgba(16, 42, 67, .92));
+}
+
+#cameraPlaceholder.hidden {
+    display: none;
+}
+
+#recognitionMessage,
+#manualMessage {
+    min-height: 22px;
+    margin-top: 15px;
+    color: #2166a5;
+    font-weight: 600;
+}
+
+.match-card {
+    border: 1px solid #e3eaf2;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 16px;
+    background: #f8fbff;
+}
+
+.match-card h2 {
+    color: #173b63;
+    margin-bottom: 7px;
+}
+
+.match-card p,
+.manual-card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.manual-card label {
+    display: block;
+    margin: 20px 0 8px;
+    font-weight: 700;
+}
+
+.manual-card select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5deea;
+    border-radius: 7px;
+    background: white;
+    margin-bottom: 12px;
+}
+
+.privacy-note {
+    margin-top: 20px;
+    font-size: 12px !important;
+}
+
+@media (max-width: 850px) {
+    body {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .face-attendance-grid {
+        grid-template-columns: 1fr;
+    }
+}

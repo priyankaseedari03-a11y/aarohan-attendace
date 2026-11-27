@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Attendance | Aarohan</title>
+    <link rel="stylesheet" href="attendance.css">
+    <link rel="stylesheet" href="face-attendance.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>AAROHAN</h2><p class="menu-title">MAIN MENU</p>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="add%20student.html">Student Registration</a>
+        <a href="students.html">Students</a>
+        <a href="face-registration.html">Face Registration</a>
+        <a href="face-attendance.html" class="active">Face Attendance</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="reports.html">Reports</a>
+        <a href="activities.html">Activity Log</a>
+        <a href="login.html" data-logout>Logout</a>
+    </aside>
+    <main class="main-content">
+        <header>
+            <div><h1>Live Face Attendance</h1><p>Only confident matches are marked automatically.</p></div>
+            <a href="attendance.html" class="back-btn">Manual Attendance</a>
+        </header>
+        <section class="face-attendance-grid">
+            <div class="attendance-card live-card">
+                <div class="live-video">
+                    <video id="cameraPreview" autoplay muted playsinline></video>
+                    <div id="cameraPlaceholder">Start camera to begin recognition</div>
+                </div>
+                <div class="actions">
+                    <button type="button" id="startCamera">Start Camera</button>
+                    <button type="button" id="stopCamera" class="secondary-btn" disabled>Stop Camera</button>
+                </div>
+                <p id="recognitionMessage" role="status" aria-live="polite">Recognition is idle.</p>
+                <div class="match-card" id="matchCard" aria-live="polite">
+                    <h2 id="matchName">Waiting for a face</h2>
+                    <p id="matchDetails">Matched student information will appear here.</p>
+                    <p id="attendanceResult"></p>
+                </div>
+            </div>
+            <div class="attendance-card manual-card">
+                <h2>Manual verification</h2>
+                <p>If the camera reports Unknown or a match is uncertain, verify the person in front of you and select the correct student. This action is never triggered automatically.</p>
+                <label for="manualStudent">Verified student</label>
+                <select id="manualStudent"><option value="">Loading active students…</option></select>
+                <button type="button" id="manualVerify">Verify & Mark Present</button>
+                <p id="manualMessage" role="status" aria-live="polite"></p>
+                <p class="privacy-note">A camera match is not proof of liveness. Keep an authorized staff member present and use manual verification whenever identity is uncertain.</p>
+            </div>
+        </section>
+    </main>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+    <script src="vendor/face-api.js"></script>
+    <script src="face-attendance.js"></script>
+</body>
+</html>

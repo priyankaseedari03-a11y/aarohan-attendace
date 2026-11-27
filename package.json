@@ -1,0 +1,25 @@
+{
+  "name": "aarohan-smart-attendance",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aarohan student attendance management system",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "create-user": "node scripts/create-user.js",
+    "setup-demo-users": "node scripts/setup-demo-users.js",
+    "postinstall": "node scripts/copy-face-models.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@vladmandic/face-api": "^1.7.15",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "mysql2": "^3.14.0"
+  }
+}

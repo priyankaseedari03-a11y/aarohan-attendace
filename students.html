@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aarohan - Students</title>
+    <link rel="stylesheet" href="students.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>AAROHAN</h2>
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="add%20student.html">Student Registration</a>
+        <a href="students.html" class="active">Students</a>
+        <a href="face-registration.html">Face Registration</a>
+        <a href="face-attendance.html">Face Attendance</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="reports.html">Reports</a>
+        <a href="activities.html">Activity Log</a>
+        <a href="login.html" data-logout>Logout</a>
+    </div>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>Students</h1>
+                <p>View and manage registered students</p>
+            </div>
+            <a href="add%20student.html" class="add-btn">+ Add Student</a>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <h2 id="totalStudents">0</h2>
+            </div>
+            <div class="stat-card">
+                <h3>Active Students</h3>
+                <h2 id="activeStudents">0</h2>
+            </div>
+            <div class="stat-card">
+                <h3>Inactive Students</h3>
+                <h2 id="inactiveStudents">0</h2>
+            </div>
+        </section>
+
+        <section class="table-card">
+            <div class="table-heading">
+                <h2>Registered Students List</h2>
+                <input type="search" id="studentSearch" placeholder="Search students...">
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Roll Number</th>
+                            <th>Student Name</th>
+                            <th>Class / Batch</th>
+                            <th>Program</th>
+                            <th>Registration Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                        <tr>
+                            <td colspan="7">Loading students...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+    <script src="students.js"></script>
+</body>
+
+</html>

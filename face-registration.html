@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Registration | Aarohan</title>
+    <link rel="stylesheet" href="add%20student.css">
+    <link rel="stylesheet" href="face-registration.css">
+</head>
+<body data-admin-only="true">
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <h2 class="logo">AAROHAN</h2>
+            <h3>MAIN MENU</h3>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="add%20student.html">Student Registration</a>
+            <a href="students.html">Students</a>
+            <a href="face-registration.html" class="active">Face Registration</a>
+            <a href="face-attendance.html">Face Attendance</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="reports.html">Reports</a>
+            <a href="activities.html">Activity Log</a>
+            <a href="login.html" data-logout>Logout</a>
+        </aside>
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Face Registration</h1>
+                <p>Enroll a student's face only after student or guardian consent.</p>
+            </header>
+            <section class="form-card face-card">
+                <div class="face-camera">
+                    <video id="cameraPreview" autoplay muted playsinline></video>
+                    <div class="camera-placeholder" id="cameraPlaceholder">
+                        <span>Camera preview will appear here</span>
+                    </div>
+                </div>
+                <div class="face-form">
+                    <h2>Consent-based enrollment</h2>
+                    <p class="privacy-note">A single face descriptor is encrypted and saved. Camera images are processed in this browser and are not uploaded or retained.</p>
+                    <label class="form-group">
+                        <span>Active student</span>
+                        <select id="studentSelect" required>
+                            <option value="">Loading students…</option>
+                        </select>
+                    </label>
+                    <label class="form-group">
+                        <span>Student or guardian name giving consent</span>
+                        <input id="consentedByName" type="text" maxlength="160" required placeholder="Enter the consenting person's name">
+                    </label>
+                    <label class="consent-check">
+                        <input type="checkbox" id="consentRecorded">
+                        <span>I confirm that the student, or their parent/guardian where required, has given informed consent for face-based attendance and understands how the encrypted descriptor will be used.</span>
+                    </label>
+                    <div class="face-actions">
+                        <button type="button" id="startCamera">Start Camera</button>
+                        <button type="button" id="captureFace" disabled>Capture & Enroll</button>
+                        <button type="button" id="stopCamera" class="reset-btn" disabled>Stop Camera</button>
+                    </div>
+                    <p id="faceMessage" role="status" aria-live="polite"></p>
+                </div>
+            </section>
+            <section class="form-card">
+                <h2>Enrolled Students</h2>
+                <div class="table-wrapper"><table>
+                    <thead><tr><th>Student ID</th><th>Name</th><th>Enrolled</th><th>Action</th></tr></thead>
+                    <tbody id="enrollmentTable"><tr><td colspan="4">Loading enrollments…</td></tr></tbody>
+                </table></div>
+            </section>
+        </main>
+    </div>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+    <script src="vendor/face-api.js"></script>
+    <script src="face-registration.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aarohan - Attendance</title>
+    <link rel="stylesheet" href="attendance.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>AAROHAN</h2>
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="add%20student.html">Student Registration</a>
+        <a href="students.html">Students</a>
+        <a href="face-registration.html">Face Registration</a>
+        <a href="face-attendance.html">Face Attendance</a>
+        <a href="attendance.html" class="active">Attendance</a>
+        <a href="reports.html">Reports</a>
+        <a href="activities.html">Activity Log</a>
+        <a href="login.html" data-logout>Logout</a>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>Attendance Management</h1>
+                <p>Mark and manage student attendance</p>
+            </div>
+            <a href="dashboard.html" class="back-btn">← Dashboard</a>
+        </header>
+
+        <section class="summary-grid">
+            <div class="summary-card">
+                <p>Total Students</p>
+                <h2 id="totalCount">0</h2>
+            </div>
+            <div class="summary-card">
+                <p>Present</p>
+                <h2 id="presentCount">0</h2>
+            </div>
+            <div class="summary-card">
+                <p>Absent</p>
+                <h2 id="absentCount">0</h2>
+            </div>
+            <div class="summary-card">
+                <p>Late</p>
+                <h2 id="lateCount">0</h2>
+            </div>
+        </section>
+
+        <section class="attendance-card">
+            <div class="section-heading">
+                <div>
+                    <h2>Mark Student Attendance</h2>
+                    <p>Select a date and update each student's status.</p>
+                </div>
+                <div class="date-field">
+                    <label for="attendanceDate">Attendance Date</label>
+                    <input type="date" id="attendanceDate">
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Class / Batch</th>
+                            <th>Attendance Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTableBody">
+                        <tr>
+                            <td colspan="4">Loading students...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="secondary-btn" id="markAllPresent">
+                    Mark All Present
+                </button>
+                <button type="button" class="save-btn" id="saveAttendance">
+                    Save Attendance
+                </button>
+            </div>
+
+            <p id="attendanceMessage" role="status"></p>
+        </section>
+
+        <section class="attendance-card">
+            <h2>Saved Attendance Records</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="savedAttendanceBody">
+                        <tr>
+                            <td colspan="4">No attendance records saved yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+    <script src="attendance.js"></script>
+</body>
+
+</html>

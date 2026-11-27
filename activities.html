@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Log | Aarohan Attendance</title>
+    <link rel="stylesheet" href="activities.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">AAROHAN</div>
+
+            <h3>MAIN MENU</h3>
+
+            <a href="dashboard.html">🏠 Dashboard</a>
+            <a href="add%20student.html">➕ Student Registration</a>
+            <a href="students.html">👥 Students</a>
+            <a href="face-registration.html">Face Registration</a>
+            <a href="face-attendance.html">Face Attendance</a>
+            <a href="attendance.html">📅 Attendance</a>
+            <a href="reports.html">📊 Reports</a>
+            <a href="activities.html" class="active">📋 Activity Log</a>
+            <a href="login.html" data-logout>Logout</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <div class="topbar">
+                <div>
+                    <h1>Activity Log</h1>
+                    <p>Track all student registration and attendance activities.</p>
+                </div>
+
+                <button id="printActivities">Print Report</button>
+            </div>
+
+            <!-- Summary Cards -->
+            <section class="summary-cards">
+
+                <div class="summary-card">
+                    <h3>Total Activities</h3>
+                    <h2 id="totalActivities">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Student Registrations</h3>
+                    <h2 id="studentActivities">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Attendance Activities</h3>
+                    <h2 id="attendanceActivities">0</h2>
+                </div>
+
+            </section>
+
+            <!-- Activity Table -->
+            <section class="activity-section">
+
+                <div class="activity-header">
+                    <h2>Recent Activities</h2>
+                </div>
+
+                <div class="filters">
+
+                    <input type="text" id="activitySearch" placeholder="Search activities...">
+
+                    <select id="activityFilter">
+                        <option value="All">All Activities</option>
+                        <option value="Student Added">Student Registration</option>
+                        <option value="Student Updated">Student Updates</option>
+                        <option value="Student Deleted">Student Deletions</option>
+                        <option value="Attendance Saved">Attendance</option>
+                        <option value="Attendance Marked">Attendance Marked</option>
+                        <option value="Attendance Corrected">Attendance Corrections</option>
+                        <option value="Face Enrolled">Face Enrollment</option>
+                        <option value="Face Enrollment Removed">Face Enrollment Removal</option>
+                    </select>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Activity Type</th>
+                                <th>Description</th>
+                                <th>User</th>
+                                <th>Role</th>
+                                <th>Date & Time</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="activityTableBody">
+                            <tr>
+                                <td colspan="5" class="empty-message">
+                                    Loading activities...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+    <script src="activities.js"></script>
+
+</body>
+
+</html>
